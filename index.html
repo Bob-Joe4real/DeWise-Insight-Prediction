@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DE-WISE Predictions ProRes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+
+  <header class="app-header">
+    <div class="logo-brand-block">
+      <div class="luxury-avatar-frame">
+        <div class="avatar-internal-core">
+          <img src="dewise-game.png" alt="DE-WISE Logo" class="app-logo-asset" id="logo-home-trigger" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <span class="avatar-fallback-text">DW</span>
+        </div>
+      </div>
+      <div class="logo" id="app-greeting">⚡ DE-WISE <span class="accent-text">PRORES</span></div>
+    </div>
+    
+    <div class="header-action-controls">
+      <div class="notification-bell-wrapper" id="notif-center-trigger">
+        <span class="bell-icon" style="font-size: 1.35rem;">🔔</span>
+        <span class="bell-badge-count" id="notif-count">0</span>
+      </div>
+      <button class="modern-theme-switch" id="theme-toggle-btn" aria-label="Toggle UI Theme">
+        <span class="switch-icon-sun">☀️</span>
+        <span class="switch-icon-moon">🌙</span>
+      </button>
+      <div class="user-profile" id="profile-nav-btn">👤</div>
+    </div>
+  </header>
+
+  <div class="notification-dropdown-panel" id="notification-dropdown">
+    <div class="dropdown-header">
+      <span>🔔 Live Event Log Feed</span>
+      <button class="clear-notif-btn" id="clear-notifs-action">Clear All</button>
+    </div>
+    <div class="dropdown-body-scroll" id="notification-history-log">
+      <p style="color: var(--text-muted); font-size: 0.8rem; text-align: center; padding: 20px;">No match timeline events recorded yet.</p>
+    </div>
+  </div>
+
+  <div id="live-toast-anchor-container"></div>
+
+  <section id="view-home" class="app-view active">
+    
+    <div class="analytics-dashboard">
+      <div class="analytics-card">
+        <div class="card-meta">Win Rate</div>
+        <div class="card-value accent-text animate-pulse" id="dashboard-win-rate">0.0%</div>
+        <div class="card-growth">▲ Live Sync Active</div>
+      </div>
+      <div class="analytics-card">
+        <div class="card-meta">Settled Bets</div>
+        <div class="card-value" style="color: #3b82f6;" id="dashboard-total-bets">0</div>
+        <div class="card-growth" id="dashboard-streak-txt">Streak: 0 🔥</div>
+      </div>
+    </div>
+
+    <div class="engine-display-panel">
+      <div id="active-submission-tracker">
+        <p style="color: #64748b; font-size: 0.85rem; padding: 5px; text-align: center;">No active predictions processing in engine node.</p>
+      </div>
+    </div>
+
+    <div class="filter-bar" id="filter-bar">
+      <button class="filter-btn active" data-league="all">⭐ Featured Matches</button>
+      <button class="filter-btn" data-league="UCL">🏆 UEFA Competitions</button>
+      <button class="filter-btn" data-league="EPL">🏴󠁧󠁢󠁥󠁮󠁧󠁿 EPL</button>
+      <button class="filter-btn" data-league="La Liga">🇪🇸 La Liga</button>
+      <button class="filter-btn" data-league="Serie A">🇮🇹 Serie A</button>
+      <button class="filter-btn" data-league="Bundesliga">🇩🇪 Bundesliga</button>
+      <button class="filter-btn" data-league="Ligue 1">🇫🇷 Ligue 1</button>
+      <button class="filter-btn" data-league="NPFL">🇳🇬 NPFL / Nigeria</button>
+      <button class="filter-btn" data-league="International">🌍 Friendlies / Int'l</button>
+      <button class="filter-btn" data-league="Insights">📊 Match Insights</button>
+      <button class="filter-btn" data-league="High Confidence">🔥 High Confidence</button>
+    </div>
+
+    <main class="match-feed" id="match-container">
+      <div class="loading-state">⚡ Connecting to production football servers...</div>
+    </main>
+  </section>
+
+  <section id="view-trends" class="app-view">
+    <div class="view-header-title">📊 Your Prediction Trends & History</div>
+    <main class="match-feed" id="trends-container">
+      <div class="loading-state">No predictions settled yet. Place a prediction on the Home screen!</div>
+    </main>
+  </section>
+
+  <section id="view-leaderboard" class="app-view">
+    <div class="view-header-title">🏆 Global Accuracy Leaderboard</div>
+    <main class="leaderboard-feed">
+      <div class="leaderboard-card">
+        <table class="leaderboard-table" id="leaderboard-table">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>User</th>
+              <th>Accuracy</th>
+              <th>Streak</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </main>
+  </section>
+
+  <section id="view-profile" class="app-view">
+    <div class="view-header-title">👤 Account Management</div>
+    <main class="profile-feed">
+
+      <div class="auth-box" style="margin-bottom: 20px; border-color: var(--success-green); background: linear-gradient(to bottom, var(--bg-card), rgba(0, 255, 102, 0.01)); text-align: left;">
+        <h4 style="color: var(--success-green); margin-bottom: 8px; font-size: 1rem; letter-spacing: 0.5px;">📋 DE-WISE Insight Node</h4>
+        <p style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.5; margin-bottom: 12px;">
+          DE-WISE Predictions ProRes is an advanced engineering hub dedicated to sports analytics, live tournament matrix tracking, and cross-league performance evaluation. This platform delivers real-time score updates, mathematical probability projections, and deep-link live match notifications.
+        </p>
+        <div style="border-top: 1px dashed var(--border-color); padding-top: 10px; font-size: 0.75rem; color: #fff; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px;">
+          Director: Engr. Prof. Bodunrinde Joseph
+        </div>
+      </div>
+
+      <div class="auth-box" id="logged-out-box">
+        <h3 id="auth-title">Account Login</h3>
+        <p style="color: #94a3b8; font-size: 0.85rem; margin-bottom: 15px;" id="auth-subtitle">Sign in to sync your match selections to the leaderboard.</p>
+        
+        <input type="text" class="auth-input" id="auth-username" placeholder="Enter Username">
+        <input type="password" class="auth-input" id="auth-password" placeholder="Enter Password">
+        
+        <button class="auth-submit-btn" id="auth-primary-btn">Log In</button>
+        <div class="auth-toggle-link" id="auth-toggle-mode">Don't have an account? Sign Up</div>
+      </div>
+
+      <div class="auth-box" id="logged-in-box" style="display: none;">
+        <h3>Welcome Back!</h3>
+        <p style="color: #94a3b8; font-size: 0.9rem; margin: 10px 0 20px 0;">You are currently logged into DE-WISE ProRes platform nodes.</p>
+        <button class="auth-submit-btn" id="auth-logout-btn" style="background: #ef4444; color: white;">Log Out Securely</button>
+      </div>
+    </main>
+  </section>
+
+  <div class="analytics-modal" id="analytics-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span id="modal-teams-heading">Match Center</span>
+        <button class="close-modal" id="close-modal-btn">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="live-match-screen">
+          <div class="pitch-canvas">
+            <div class="center-circle"></div>
+            <div class="penalty-box home"></div>
+            <div class="penalty-box away"></div>
+            <div class="live-action-ticker" id="live-action-ticker">⚽ Analyzing real-time performance statistics...</div>
+          </div>
+        </div>
+
+        <div class="analytics-stats-container">
+          <h4 style="margin-bottom: 12px; color: #00ff66;">⚡ Live Team Performance Metrics</h4>
+          <div class="stat-row"><span>Possession</span><strong id="stat-possession">50% - 50%</strong></div>
+          <div class="stat-row"><span>Shots On Target</span><strong id="stat-shots">0 - 0</strong></div>
+          <div class="stat-row"><span>Dangerous Attacks</span><strong id="stat-attacks">0 - 0</strong></div>
+          <div class="stat-row"><span>Corner Kicks</span><strong id="stat-corners">0 - 0</strong></div>
+          <div class="stat-row"><span>Fouls Committed</span><strong id="stat-fouls">0 - 0</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bet-slip" id="bet-slip">
+    <div class="slip-header">
+      <span>📋 Selection Summary</span>
+      <button class="close-slip" id="close-slip">✕</button>
+    </div>
+    <div class="slip-body" id="slip-body"></div>
+  </div>
+
+  <nav class="bottom-nav">
+    <a href="#" class="nav-item active" data-target="view-home">🏠 <span>Home</span></a>
+    <a href="#" class="nav-item" data-target="view-trends">📈 <span>Trends</span></a>
+    <a href="#" class="nav-item" data-target="view-leaderboard">🏆 <span>Leaderboard</span></a>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
